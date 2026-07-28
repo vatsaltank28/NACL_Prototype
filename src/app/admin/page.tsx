@@ -257,42 +257,58 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen pt-32 pb-24 px-6 max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 text-secondary bg-primary">
-      {/* Sidebar Navigation */}
-      <div className="w-full lg:w-64 space-y-2 shrink-0">
-        <h2 className="text-xl font-bold mb-8 px-4 text-white">Control Room</h2>
-        <button 
-          onClick={() => setActiveTab("events")}
-          className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-colors text-sm font-bold uppercase tracking-wider ${
-            activeTab === "events" ? "bg-accent text-primary font-black" : "text-additional hover:bg-secondary/5 hover:text-white"
-          }`}
-        >
-          <CalendarIcon size={18} /> Manage Catalog
-        </button>
-        <button 
-          onClick={() => setActiveTab("registrations")}
-          className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-colors text-sm font-bold uppercase tracking-wider ${
-            activeTab === "registrations" ? "bg-accent text-primary font-black" : "text-additional hover:bg-secondary/5 hover:text-white"
-          }`}
-        >
-          <Users size={18} /> Registrations
-        </button>
-        <button 
-          onClick={() => setActiveTab("stories")}
-          className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-colors text-sm font-bold uppercase tracking-wider ${
-            activeTab === "stories" ? "bg-accent text-primary font-black" : "text-additional hover:bg-secondary/5 hover:text-white"
-          }`}
-        >
-          <Sparkles size={18} /> Customer Stories
-        </button>
-        <button 
-          onClick={() => setActiveTab("subscribers")}
-          className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl transition-colors text-sm font-bold uppercase tracking-wider ${
-            activeTab === "subscribers" ? "bg-accent text-primary font-black" : "text-additional hover:bg-secondary/5 hover:text-white"
-          }`}
-        >
-          <Mail size={18} /> Subscribers & Leads
-        </button>
-        <div className="pt-8 border-t border-secondary/5 mt-4">
+      {/* Sidebar / Mobile Pill Navigation */}
+      <div className="w-full lg:w-64 shrink-0">
+        <h2 className="text-xl font-bold mb-4 lg:mb-8 px-1 text-white flex justify-between items-center">
+          <span>Control Room</span>
+          <button
+            onClick={() => {
+              setIsAuthorized(false);
+              sessionStorage.removeItem("nacl_admin_auth");
+              setPasscode("");
+            }}
+            className="lg:hidden text-xs text-red-400 hover:underline flex items-center gap-1 uppercase tracking-wider font-bold"
+          >
+            <X size={14} /> Lock
+          </button>
+        </h2>
+
+        <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-2 pb-3 lg:pb-0 custom-scrollbar snap-x">
+          <button 
+            onClick={() => setActiveTab("events")}
+            className={`shrink-0 lg:w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-colors text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap snap-start ${
+              activeTab === "events" ? "bg-accent text-primary font-black shadow-md" : "bg-secondary/5 lg:bg-transparent text-additional hover:bg-secondary/10 hover:text-white"
+            }`}
+          >
+            <CalendarIcon size={16} /> Manage Catalog
+          </button>
+          <button 
+            onClick={() => setActiveTab("registrations")}
+            className={`shrink-0 lg:w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-colors text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap snap-start ${
+              activeTab === "registrations" ? "bg-accent text-primary font-black shadow-md" : "bg-secondary/5 lg:bg-transparent text-additional hover:bg-secondary/10 hover:text-white"
+            }`}
+          >
+            <Users size={16} /> Registrations
+          </button>
+          <button 
+            onClick={() => setActiveTab("stories")}
+            className={`shrink-0 lg:w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-colors text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap snap-start ${
+              activeTab === "stories" ? "bg-accent text-primary font-black shadow-md" : "bg-secondary/5 lg:bg-transparent text-additional hover:bg-secondary/10 hover:text-white"
+            }`}
+          >
+            <Sparkles size={16} /> Customer Stories
+          </button>
+          <button 
+            onClick={() => setActiveTab("subscribers")}
+            className={`shrink-0 lg:w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl transition-colors text-xs lg:text-sm font-bold uppercase tracking-wider whitespace-nowrap snap-start ${
+              activeTab === "subscribers" ? "bg-accent text-primary font-black shadow-md" : "bg-secondary/5 lg:bg-transparent text-additional hover:bg-secondary/10 hover:text-white"
+            }`}
+          >
+            <Mail size={16} /> Subscribers & Leads
+          </button>
+        </div>
+
+        <div className="hidden lg:block pt-8 border-t border-secondary/5 mt-4">
           <button 
             onClick={() => {
               setIsAuthorized(false);

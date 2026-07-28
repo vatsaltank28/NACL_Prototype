@@ -37,7 +37,7 @@ export default function Header() {
             </motion.div>
           </Link>
           
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex items-center gap-2 sm:gap-6">
             <div className="hidden md:flex gap-6 items-center font-medium">
               <Link href="/events" className="text-additional hover:text-accent transition-colors">
                 Experiences
@@ -50,20 +50,20 @@ export default function Header() {
             {/* City Hub Selector */}
             <CitySelector />
 
-            {/* Top Right Story Tag Button */}
+            {/* Top Right Story Tag Button (Desktop & Tablet) */}
             <button
               onClick={() => setShowStoryModal(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all duration-300 bg-accent/15 border-accent/40 text-accent hover:bg-accent hover:text-primary shadow-sm hover:shadow-accent/30"
+              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all duration-300 bg-accent/15 border-accent/40 text-accent hover:bg-accent hover:text-primary shadow-sm hover:shadow-accent/30"
               title="Open Curved Ring Archive Story"
             >
               <Sparkles size={14} className="animate-spin-slow" />
               <span>Story</span>
             </button>
 
-            {/* Top Right Sound Toggle Button */}
+            {/* Top Right Sound Toggle Button (Desktop & Tablet) */}
             <button 
               onClick={toggleMute}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 ${
+              className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 ${
                 isMuted 
                   ? "bg-secondary/10 hover:bg-accent/20 border-secondary/20 hover:border-accent text-secondary hover:text-accent shadow-sm"
                   : "bg-accent/20 border-accent/60 text-accent shadow-[0_0_15px_rgba(255,107,0,0.2)]"
@@ -73,21 +73,22 @@ export default function Header() {
               {isMuted ? (
                 <>
                   <VolumeX size={16} className="text-additional/80" />
-                  <span className="hidden sm:inline">Sound Off</span>
+                  <span className="hidden md:inline">Sound Off</span>
                 </>
               ) : (
                 <>
                   <Volume2 size={16} className="text-accent animate-pulse" />
-                  <span className="hidden sm:inline text-accent">Sound On</span>
+                  <span className="hidden md:inline text-accent">Sound On</span>
                 </>
               )}
             </button>
 
             <button 
-              className="md:hidden z-50 p-2 hover:bg-secondary/10 rounded-full"
+              className="md:hidden z-50 p-2 hover:bg-secondary/10 rounded-full text-white"
               onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle Navigation Menu"
             >
-              {isOpen ? <X size={20} /> : <Menu size={20} />}
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </nav>
@@ -99,19 +100,28 @@ export default function Header() {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="fixed inset-0 bg-primary/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center text-2xl gap-8"
+              className="fixed inset-0 bg-primary/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center text-xl gap-6 px-6"
             >
-              <Link href="/events" className="hover:text-accent transition-colors" onClick={() => setIsOpen(false)}>
+              <Link href="/events" className="hover:text-accent transition-colors font-bold text-2xl" onClick={() => setIsOpen(false)}>
                 Experiences
               </Link>
-              <Link href="/community" className="hover:text-accent transition-colors" onClick={() => setIsOpen(false)}>
+              <Link href="/community" className="hover:text-accent transition-colors font-bold text-2xl" onClick={() => setIsOpen(false)}>
                 Community
               </Link>
+
               <button 
                 onClick={() => { setIsOpen(false); setShowStoryModal(true); }}
-                className="flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-primary font-bold hover:bg-white transition-colors text-xl"
+                className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-accent text-primary font-extrabold hover:bg-white transition-colors text-lg uppercase tracking-wider shadow-lg"
               >
-                <Sparkles size={20} /> Story Archive
+                <Sparkles size={18} /> Story Archive
+              </button>
+
+              <button 
+                onClick={toggleMute}
+                className="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold border border-secondary/20 text-additional hover:text-white"
+              >
+                {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} className="text-accent" />}
+                <span>{isMuted ? "Turn Ambient Sound On" : "Ambient Sound Active"}</span>
               </button>
             </motion.div>
           )}

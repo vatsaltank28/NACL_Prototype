@@ -57,12 +57,12 @@ export default function EventsPage() {
           {/* Controls Bar */}
           <div className="flex flex-col lg:flex-row gap-6 justify-between items-start lg:items-center bg-secondary/5 border border-secondary/15 rounded-3xl p-6 mb-12">
             {/* Category Filters */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex overflow-x-auto gap-2 pb-2 sm:pb-0 custom-scrollbar max-w-full snap-x shrink-0 sm:flex-wrap w-full lg:w-auto">
               {CATEGORIES.map(category => (
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-colors ${
+                  className={`shrink-0 snap-start whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-colors ${
                     activeCategory === category 
                       ? "bg-accent text-primary" 
                       : "bg-secondary/10 text-additional hover:bg-secondary/20 hover:text-white"
