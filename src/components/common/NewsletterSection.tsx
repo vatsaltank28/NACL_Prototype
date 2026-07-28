@@ -90,7 +90,7 @@ export default function NewsletterSection() {
                   placeholder="Your Email Address *"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-4 py-3 text-xs text-white focus:outline-none transition-colors"
+                  className="w-full min-h-[48px] bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-4 py-3 text-xs text-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -100,7 +100,7 @@ export default function NewsletterSection() {
                   placeholder="Your Name (Optional)"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-4 py-3 text-xs text-white focus:outline-none transition-colors"
+                  className="w-full min-h-[48px] bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-4 py-3 text-xs text-white focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -114,7 +114,7 @@ export default function NewsletterSection() {
                 <select
                   value={cityPreference}
                   onChange={(e) => setCityPreference(e.target.value)}
-                  className="w-full bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-3 py-2.5 text-xs text-white font-semibold focus:outline-none cursor-pointer"
+                  className="w-full min-h-[48px] bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-3 py-2.5 text-xs text-white font-semibold focus:outline-none cursor-pointer"
                 >
                   <option value="All" className="bg-primary text-white">All Hubs (Pan-India)</option>
                   <option value="Bangalore" className="bg-primary text-white">Bangalore</option>
@@ -130,7 +130,7 @@ export default function NewsletterSection() {
                 <select
                   value={frequency}
                   onChange={(e) => setFrequency(e.target.value as any)}
-                  className="w-full bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-3 py-2.5 text-xs text-white font-semibold focus:outline-none cursor-pointer"
+                  className="w-full min-h-[48px] bg-primary/90 border border-secondary/15 focus:border-accent rounded-xl px-3 py-2.5 text-xs text-white font-semibold focus:outline-none cursor-pointer"
                 >
                   <option value="immediate" className="bg-primary text-white">Notify Me Immediately</option>
                   <option value="weekly" className="bg-primary text-white">Weekly Digest (Mondays)</option>
@@ -141,7 +141,7 @@ export default function NewsletterSection() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-accent text-primary font-extrabold rounded-xl hover:bg-white transition-colors text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 mt-2"
+              className="w-full min-h-[48px] py-3.5 bg-accent text-primary font-extrabold rounded-xl hover:bg-white transition-colors text-xs uppercase tracking-widest shadow-lg flex items-center justify-center gap-2 mt-2"
             >
               <Bell size={15} />
               <span>{loading ? "Registering..." : "Get Event Drop Alerts"}</span>

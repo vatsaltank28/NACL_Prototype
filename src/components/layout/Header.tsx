@@ -37,7 +37,7 @@ export default function Header() {
             </motion.div>
           </Link>
           
-          <div className="flex items-center gap-2 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-6">
             <div className="hidden md:flex gap-6 items-center font-medium">
               <Link href="/events" className="text-additional hover:text-accent transition-colors">
                 Experiences
@@ -50,20 +50,20 @@ export default function Header() {
             {/* City Hub Selector */}
             <CitySelector />
 
-            {/* Top Right Story Tag Button (Desktop & Tablet) */}
+            {/* Top Right Story Tag Button (Desktop Only) */}
             <button
               onClick={() => setShowStoryModal(true)}
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-all duration-300 bg-accent/15 border-accent/40 text-accent hover:bg-accent hover:text-primary shadow-sm hover:shadow-accent/30"
+              className="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition-all duration-300 bg-accent/15 border-accent/40 text-accent hover:bg-accent hover:text-primary shadow-sm min-h-[40px]"
               title="Open Curved Ring Archive Story"
             >
               <Sparkles size={14} className="animate-spin-slow" />
               <span>Story</span>
             </button>
 
-            {/* Top Right Sound Toggle Button (Desktop & Tablet) */}
+            {/* Top Right Sound Toggle Button (Desktop Only) */}
             <button 
               onClick={toggleMute}
-              className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 ${
+              className={`hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all duration-300 min-h-[40px] ${
                 isMuted 
                   ? "bg-secondary/10 hover:bg-accent/20 border-secondary/20 hover:border-accent text-secondary hover:text-accent shadow-sm"
                   : "bg-accent/20 border-accent/60 text-accent shadow-[0_0_15px_rgba(255,107,0,0.2)]"
@@ -73,56 +73,90 @@ export default function Header() {
               {isMuted ? (
                 <>
                   <VolumeX size={16} className="text-additional/80" />
-                  <span className="hidden md:inline">Sound Off</span>
+                  <span className="hidden lg:inline">Sound Off</span>
                 </>
               ) : (
                 <>
                   <Volume2 size={16} className="text-accent animate-pulse" />
-                  <span className="hidden md:inline text-accent">Sound On</span>
+                  <span className="hidden lg:inline text-accent">Sound On</span>
                 </>
               )}
             </button>
 
+            {/* Mobile Hamburger Toggle (Phones & Tablets) */}
             <button 
-              className="md:hidden z-50 p-2 hover:bg-secondary/10 rounded-full text-white"
+              className="md:hidden z-50 min-w-[48px] min-h-[48px] flex items-center justify-center rounded-full hover:bg-secondary/10 text-white transition-colors"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle Navigation Menu"
             >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </nav>
 
-        {/* Mobile Menu Overlay */}
+        {/* Mobile Menu Slide-Out Drawer */}
         <AnimatePresence>
           {isOpen && (
             <motion.div 
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="fixed inset-0 bg-primary/95 backdrop-blur-xl z-40 flex flex-col justify-center items-center text-xl gap-6 px-6"
+              initial={{ opacity: 0, x: "100%" }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="fixed inset-0 bg-primary/98 backdrop-blur-2xl z-40 flex flex-col justify-between p-8 pt-28 text-white overflow-y-auto"
             >
-              <Link href="/events" className="hover:text-accent transition-colors font-bold text-2xl" onClick={() => setIsOpen(false)}>
-                Experiences
-              </Link>
-              <Link href="/community" className="hover:text-accent transition-colors font-bold text-2xl" onClick={() => setIsOpen(false)}>
-                Community
-              </Link>
+              {/* Drawer Top Branding */}
+              <div className="space-y-6 max-w-sm mx-auto w-full text-center">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full bg-accent/20 text-accent border border-accent/30">
+                  NACL Navigation Drawer
+                </span>
+                
+                <div className="flex flex-col gap-4 w-full">
+                  <Link 
+                    href="/" 
+                    className="w-full min-h-[52px] flex items-center justify-center rounded-2xl bg-secondary/5 hover:bg-accent/20 border border-secondary/10 hover:border-accent/40 text-lg font-bold transition-all"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Home
+                  </Link>
 
-              <button 
-                onClick={() => { setIsOpen(false); setShowStoryModal(true); }}
-                className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-accent text-primary font-extrabold hover:bg-white transition-colors text-lg uppercase tracking-wider shadow-lg"
-              >
-                <Sparkles size={18} /> Story Archive
-              </button>
+                  <Link 
+                    href="/events" 
+                    className="w-full min-h-[52px] flex items-center justify-center rounded-2xl bg-secondary/5 hover:bg-accent/20 border border-secondary/10 hover:border-accent/40 text-lg font-bold transition-all"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Experiences
+                  </Link>
 
-              <button 
-                onClick={toggleMute}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold border border-secondary/20 text-additional hover:text-white"
-              >
-                {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} className="text-accent" />}
-                <span>{isMuted ? "Turn Ambient Sound On" : "Ambient Sound Active"}</span>
-              </button>
+                  <Link 
+                    href="/community" 
+                    className="w-full min-h-[52px] flex items-center justify-center rounded-2xl bg-secondary/5 hover:bg-accent/20 border border-secondary/10 hover:border-accent/40 text-lg font-bold transition-all"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Community
+                  </Link>
+
+                  <button 
+                    onClick={() => { setIsOpen(false); setShowStoryModal(true); }}
+                    className="w-full min-h-[52px] flex items-center justify-center gap-2.5 rounded-2xl bg-accent text-primary font-extrabold text-base uppercase tracking-wider shadow-lg hover:bg-white transition-colors"
+                  >
+                    <Sparkles size={18} /> Story Archive
+                  </button>
+
+                  <button 
+                    onClick={toggleMute}
+                    className="w-full min-h-[48px] flex items-center justify-center gap-2 rounded-2xl border border-secondary/15 text-additional hover:text-white text-xs font-bold transition-colors"
+                  >
+                    {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} className="text-accent animate-pulse" />}
+                    <span>{isMuted ? "Enable Ambient Sound" : "Mute Ambient Sound"}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Drawer Bottom Footer Info */}
+              <div className="text-center pt-8 border-t border-secondary/10 text-xs text-additional/60 space-y-2 max-w-sm mx-auto w-full">
+                <p className="font-semibold text-white">NaCl Active Culture Club</p>
+                <p className="text-[10px]">Bangalore · Mumbai · Coimbatore</p>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

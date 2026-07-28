@@ -203,7 +203,7 @@ export default function InteractiveEventCard({ event, index }: InteractiveEventC
               <button
                 ref={buttonRef as any}
                 onClick={() => setShowWaitlistModal(true)}
-                className="w-full py-3 bg-accent/20 border border-accent text-accent hover:bg-accent hover:text-primary font-bold rounded-xl transition-all duration-300 text-xs flex items-center justify-center gap-2 uppercase tracking-wider shadow-md transform-gpu"
+                className="w-full min-h-[48px] py-3.5 bg-accent/20 border border-accent text-accent hover:bg-accent hover:text-primary font-bold rounded-xl transition-all duration-300 text-xs flex items-center justify-center gap-2 uppercase tracking-wider shadow-md transform-gpu"
               >
                 <span>Join Waitlist</span>
                 <MoveRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -218,7 +218,7 @@ export default function InteractiveEventCard({ event, index }: InteractiveEventC
             <Link
               ref={buttonRef}
               href={`/events/${event.id}`}
-              className="w-full py-3 bg-secondary text-primary hover:bg-accent hover:text-primary font-bold rounded-xl transition-all duration-300 text-xs flex items-center justify-center gap-2 uppercase tracking-wider shadow-md transform-gpu"
+              className="w-full min-h-[48px] py-3.5 bg-secondary text-primary hover:bg-accent hover:text-primary font-bold rounded-xl transition-all duration-300 text-xs flex items-center justify-center gap-2 uppercase tracking-wider shadow-md transform-gpu"
             >
               <span>View Details</span>
               <MoveRight size={14} className="group-hover:translate-x-1 transition-transform" />

@@ -10,16 +10,18 @@ export default function Footer() {
             Movement · Community · Culture · Connection
           </div>
         </div>
-        <div className="flex gap-6 text-sm text-additional">
+        <div className="flex gap-4 sm:gap-6 text-xs sm:text-sm text-additional">
           <a 
             href="https://www.instagram.com/nacl.in?igsh=czB0bGVkdDR6dzN6" 
             target="_blank" 
             rel="noopener noreferrer" 
-            className="hover:text-accent transition-colors"
+            className="hover:text-accent transition-colors min-h-[44px] px-3 flex items-center justify-center font-semibold"
           >
             Instagram
           </a>
-          <a href="/admin" className="hover:text-accent transition-colors">Admin Console</a>
+          <a href="/admin" className="hover:text-accent transition-colors min-h-[44px] px-3 flex items-center justify-center font-semibold">
+            Admin Console
+          </a>
         </div>
       </div>
       <div className="max-w-7xl mx-auto px-6 mt-8 text-center text-xs text-additional/20">

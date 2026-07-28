@@ -62,7 +62,7 @@ export default function EventsPage() {
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`shrink-0 snap-start whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-colors ${
+                  className={`shrink-0 snap-start whitespace-nowrap px-4 py-2.5 min-h-[44px] flex items-center justify-center rounded-full text-xs font-bold uppercase tracking-widest transition-colors ${
                     activeCategory === category 
                       ? "bg-accent text-primary" 
                       : "bg-secondary/10 text-additional hover:bg-secondary/20 hover:text-white"
@@ -83,18 +83,18 @@ export default function EventsPage() {
                   placeholder="Find experiences..." 
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-primary border border-secondary/10 focus:border-accent rounded-full pl-10 pr-4 py-2.5 text-xs text-white focus:outline-none transition-colors"
+                  className="w-full bg-primary border border-secondary/10 focus:border-accent rounded-full pl-10 pr-4 min-h-[48px] py-2.5 text-xs text-white focus:outline-none transition-colors"
                 />
               </div>
 
               {/* Sort */}
-              <div className="flex items-center gap-2 w-full sm:w-auto bg-primary border border-secondary/10 rounded-full px-4 py-2.5">
+              <div className="flex items-center gap-2 w-full sm:w-auto bg-primary border border-secondary/10 rounded-full px-4 min-h-[48px] py-2.5">
                 <ArrowUpDown size={14} className="text-additional/40" />
                 <span className="text-xs text-additional font-medium mr-2">Sort:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-transparent border-none text-xs text-white font-bold focus:outline-none cursor-pointer"
+                  className="bg-transparent border-none text-xs text-white font-bold focus:outline-none cursor-pointer h-full py-1"
                 >
                   <option value="date" className="bg-primary text-white">Date</option>
                   <option value="price" className="bg-primary text-white">Price</option>

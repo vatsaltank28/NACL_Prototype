@@ -236,12 +236,12 @@ export default function EventDetailPage() {
                 {event.remainingSeats > 0 ? (
                   <button 
                     onClick={handleJoinClick}
-                    className="w-full py-4 bg-accent text-primary font-bold rounded-2xl hover:bg-white hover:text-primary transition-all duration-300 shadow-lg hover:shadow-accent/10 text-sm"
+                    className="w-full min-h-[48px] py-4 bg-accent text-primary font-extrabold rounded-2xl hover:bg-white hover:text-primary transition-all duration-300 shadow-lg text-sm uppercase tracking-wider flex items-center justify-center gap-2"
                   >
-                    Register for Event
+                    <Sparkles size={16} /> Register for Experience
                   </button>
                 ) : (
-                  <div className="w-full py-4 bg-secondary/10 text-additional/50 text-center font-bold rounded-2xl border border-secondary/5 text-sm cursor-not-allowed">
+                  <div className="w-full min-h-[48px] py-4 bg-secondary/10 text-additional/50 text-center font-bold rounded-2xl border border-secondary/5 text-sm cursor-not-allowed flex items-center justify-center">
                     Sold Out
                   </div>
                 )}
